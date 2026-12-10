@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#1e1612">
+    <title>NOODLE EARTH</title>
+  </head>
+  <body>
+    <main id="stage" aria-label="透明樹脂ローラーの光学試作">
+      <div class="caption">
+        <h1>NOODLE EARTH</h1>
+        <p><span class="phase-zero">透明樹脂ローラー</span><span class="phase-one">透明樹脂の製麺機</span></p>
+      </div>
+      <aside id="bowl-counter" aria-label="Bowls made" lang="en" hidden>
+        <strong data-world-bowls>—</strong>
+        <span>bowls made around the world</span>
+        <span>Made by you: <output data-personal-bowls>0</output></span>
+      </aside>
+      <fieldset id="lighting" aria-label="展示照明" hidden>
+        <label title="ダークスタジオ"><input type="radio" name="preset" value="a" aria-label="ダークスタジオ"><span class="light-swatch"><span aria-hidden="true"><b>A</b> ダークスタジオ</span></span></label>
+        <label title="拡散光"><input type="radio" name="preset" value="b" aria-label="拡散光"><span class="light-swatch"><span aria-hidden="true"><b>B</b> 拡散光</span></span></label>
+        <label title="指向光"><input type="radio" name="preset" value="c" aria-label="指向光"><span class="light-swatch"><span aria-hidden="true"><b>C</b> 指向光</span></span></label>
+        <label title="自然光"><input type="radio" name="preset" value="c1" aria-label="自然光" checked><span class="light-swatch"><span aria-hidden="true"><b>C1</b> 自然光</span></span></label>
+        <label title="集光"><input type="radio" name="preset" value="c2" aria-label="集光"><span class="light-swatch"><span aria-hidden="true"><b>C2</b> 集光</span></span></label>
+        <label title="切削面"><input type="radio" name="preset" value="c3" aria-label="切削面"><span class="light-swatch"><span aria-hidden="true"><b>C3</b> 切削面</span></span></label>
+      </fieldset>
+      <div id="tools">
+        <label hidden>ローラー断面
+          <select id="tool-profile">
+            <option value="d">D · 噛み合わせ</option>
+            <option value="a">A · 丸み</option>
+            <option value="b">B · 矩形</option>
+            <option value="c">C · 台形</option>
+          </select>
+        </label>
+        <a id="cut-view" hidden>切断部の接写</a>
+        <a id="sheet-view" hidden>一枚の麺帯</a>
+      </div>
+      <div id="inspection-controls" hidden>
+        <span></span><button type="button">最初から再生</button><button type="button" data-speed>通常速度にする</button><a href="?view=process">透明樹脂で見る</a>
+      </div>
+      <div id="reaction-controls" hidden>
+        <label>機械の反応 <select id="reaction-mode">
+          <option value="a">A · 剛体</option>
+          <option value="b">B · 弾性</option>
+          <option value="c">C · 弾性＋駆動慣性</option>
+        </select></label>
+        <label><input type="checkbox" id="reaction-gain"> 変位を3倍</label>
+        <button type="button" data-reaction-replay>最初から再生</button>
+        <button type="button" data-reaction-rate>0.4倍速にする</button>
+        <output aria-live="off"></output>
+      </div>
+      <form id="machine-controls" aria-label="機構の比較" hidden>
+        <label>機構 <select name="machine"><option value="a">A · 透明鋳物</option><option value="b">B · 弾性支持</option><option value="c">C · 慣性駆動</option></select></label>
+        <label>有効幅 <select name="width"><option value="60">約60%</option><option value="70">約70%</option><option value="80">約80%</option></select></label>
+        <label>視点 <select name="angle"><option value="three-quarter">斜め前方</option><option value="front">正面</option><option value="drive">駆動機構</option><option value="cut">裁断部</option><option value="inlet">噛み込み口</option></select></label>
+        <label hidden><input type="checkbox" name="stress"> 荷重による色の変化</label>
+      </form>
+      <button type="button" data-scene-drive aria-label="ハンドルを回す（長押し）" hidden><span>長押しで製麺</span></button>
+      <nav id="sheet-controls" aria-label="一枚の麺帯" hidden>
+        <button type="button" data-sheet-replay>麺帯を入れる</button>
+        <label>駆動 <select name="drive">
+          <option value="auto">従来の自動</option>
+          <option value="a">A · 直接回す</option>
+          <option value="b">B · 横にドラッグ</option>
+          <option value="c">C · 長押し</option>
+          <option value="d">D · 自動＋速度調整</option>
+        </select></label>
+        <label class="drive-speed" hidden>速度 <input name="drive-speed" type="range" min="0" max="150" value="100" aria-label="駆動速度"><output data-drive-speed>100%</output></label>
+        <label hidden>長押し <select name="hold"><option value="handle">A · ハンドル脇</option><option value="roller">B · ローラー付近</option><option value="guide">C · 支持体のそば</option><option value="button">下部ボタン</option><option value="grip">従来のグリップ</option></select></label>
+        <button type="button" data-drive-push hidden>押して回す</button>
+        <span data-drive-hint hidden></span>
+        <button type="button" data-store-noodles hidden disabled>しまう</button>
+        <button type="button" data-sheet-options-toggle aria-expanded="false" aria-controls="sheet-options" hidden>比較設定</button>
+        <div id="sheet-options">
+          <label hidden>麺帯の供給 <select name="supply"><option value="button">ボタンのみ</option><option value="a">横の作業面</option><option value="b">手前の作業面</option><option value="c">上方から</option></select></label>
+          <label>麺帯の長さ <select name="sheet-length"><option value="1">標準</option><option value="1.5">1.5倍</option><option value="2">2倍</option><option value="3">3倍</option><option value="custom" disabled>個別調整</option></select></label>
+          <label hidden>盛り上がり <select name="intake"><option value="weak">弱</option><option value="medium" selected>中</option><option value="strong">強</option></select></label>
+          <button type="button" data-sheet-rate>0.4倍速にする</button>
+          <label>余回転 <select name="coast"><option value="short">短め</option><option value="medium" selected>中程度</option><option value="long">長め</option></select></label>
+          <label><input type="checkbox" id="sheet-gain"> 反応を強調</label>
+          <a data-sheet-camera href="?view=sheet&amp;detail=1">切り口の接写</a>
+          <a data-sheet-landing href="?view=sheet&amp;detail=landing">接地の接写</a>
+          <a data-sheet-continuous href="?view=nip">連続製麺</a>
+          <details id="flour-controls">
+            <summary>打ち粉と清掃</summary>
+            <div class="physics-fields">
+              <label>清掃方法 <select name="flour-cleaning"><option value="brush">A · ブラシ</option><option value="turn">B · 回転ブラシ</option><option value="tap">C · 軽い衝撃</option></select></label>
+              <button type="button" data-flour-clean>粉を落とす</button>
+              <label>付着の履歴 <select name="flour-passes"><option value="live">いまのローラー</option><option value="0">新品</option><option value="1">1枚後</option><option value="2">2枚後</option><option value="5">5枚後</option><option value="20">20枚後</option></select></label>
+              <label>従来の比較 <select name="flour"><option value="history">製麺で付着</option><option value="a">A · 付着なし</option><option value="b">B · 微量</option><option value="c">C · 反復後</option></select></label>
+            </div>
+          </details>
+          <a data-machine-link href="?view=sheet&machine=a">手回し機の試作</a>
+          <details id="sheet-physics">
+            <summary>麺の挙動を比較</summary>
+            <div class="physics-fields">
+              <label>切断ピッチ <select name="pitch"><option value="100">100% · 12本</option><option value="67">約67% · 18本</option><option value="50">50% · 24本</option></select></label>
+              <label>麺帯の輪郭 <select name="shape"><option value="rectangle">長方形</option><option value="rounded">丸みのある縦長</option><option value="hand">手で伸ばした輪郭</option></select></label>
+              <label>麺の仕上げ <select name="finish"><option value="refined">曲げ・減衰を調整</option><option value="original">従来の挙動</option></select></label>
+              <label>曲げ剛性 <input name="bend" type="range" step=".01"><output></output></label>
+              <label>重力 <input name="gravity" type="range" step=".1"><output></output></label>
+              <label>麺同士の摩擦 <input name="strand" type="range" step=".01"><output></output></label>
+              <label>支持面の摩擦 <input name="ground" type="range" step=".01"><output></output></label>
+              <label>運動の減衰 <input name="damping" type="range" step=".01"><output></output></label>
+              <label>麺帯の長さ <input name="length" type="range" step=".005"><output></output></label>
+              <button type="button">初期値に戻す</button>
+            </div>
+          </details>
+        </div>
+      </nav>
+      <span data-grip-cue aria-hidden="true" hidden>長押しで回す</span>
+      <footer id="preview-controls" hidden>
+        <p data-preview-hint aria-live="polite" hidden></p>
+        <button type="button" data-preview-insert>麺帯を入れる</button>
+      </footer>
+      <p id="status" role="status">描画を準備しています。</p>
+      <details id="optics" hidden>
+        <summary>光学検証</summary>
+        <form>
+          <label>屈折率 <input name="ior" type="range" min="1" max="1.85" step=".01" value="1.49"><output></output></label>
+          <label>粗さ <input name="roughness" type="range" min="0" max=".35" step=".005" value=".04"><output></output></label>
+          <label>厚み <input name="thickness" type="range" min="0" max="1.6" step=".02" value=".62"><output></output></label>
+          <label>透過 <input name="transmission" type="range" min="0" max="1" step=".01" value="1"><output></output></label>
+          <label>環境光 <input name="light" type="range" min=".15" max="2.2" step=".05" value="1.15"><output></output></label>
+          <label>観測角 <input name="angle" type="range" min="-34" max="34" step="1" value="-23"><output></output></label>
+          <label><input name="hide" type="checkbox"> ローラーを隠す</label>
+          <label hidden><input name="bands" type="checkbox"> 生地の流れを色帯で表示</label>
+          <nav class="phase-one" aria-label="観測位置"><a href="?debug=1">切断口</a> · <a href="?debug=1&amp;view=feed">送り込み側</a></nav>
+          <label><input name="pause" type="checkbox"> 回転を一時停止</label>
+          <button type="reset">初期値に戻す</button>
+          <p id="metrics" aria-live="off"></p>
+        </form>
+      </details>
+    </main>
+    <noscript>表示するにはJavaScriptを有効にしてください。</noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
